@@ -5,27 +5,28 @@ import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
-import { ARTICLES } from "@/lib/content";
+import { getArticles } from "@/lib/cms";
 import { fmtDate } from "@/lib/format";
 
-export function generateStaticParams() {
-  return ARTICLES.map((article) => ({ slug: article.slug }));
+export async function generateStaticParams() {
+  return (await getArticles()).map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = ARTICLES.find((item) => item.slug === slug);
+  const article = (await getArticles()).find((item) => item.slug === slug);
   if (!article) return { title: "Article — AfriConnect" };
   return { title: `${article.title} — AfriConnect`, description: article.excerpt };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = ARTICLES.find((item) => item.slug === slug);
+  const articles = await getArticles();
+  const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
-  const articleNumber = ARTICLES.findIndex((item) => item.slug === slug) + 1;
+  const articleNumber = articles.findIndex((item) => item.slug === slug) + 1;
 
-  const related = ARTICLES.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 2);
+  const related = articles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 2);
 
   return (
     <main>
@@ -82,7 +83,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     </div>
                     <div className="flex items-center justify-between border-t border-white/10 px-5 py-4 font-display text-[9px] font-semibold uppercase tracking-[.8px] text-white/35">
                       <span>{article.readTime}</span>
-                      <span>{String(articleNumber).padStart(2, "0")} / {String(ARTICLES.length).padStart(2, "0")}</span>
+                      <span>{String(articleNumber).padStart(2, "0")} / {String(articles.length).padStart(2, "0")}</span>
                     </div>
                   </div>
                 </>
@@ -128,6 +129,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                           </li>
                         ))}
                       </ul>
+                    );
+                  }
+                  if (block.t === "quote") {
+                    return (
+                      <blockquote key={index} className="border-l-4 border-lime-2 py-1 pl-6">
+                        <p className="font-display text-[22px] font-semibold leading-[1.45] tracking-[-.3px] text-ink">{block.text}</p>
+                        {block.cite && <footer className="mt-3 text-[14px] text-muted">{block.cite}</footer>}
+                      </blockquote>
+                    );
+                  }
+                  if (block.t === "img") {
+                    if (!block.src) return null;
+                    return (
+                      <figure key={index}>
+                        <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-paper-2">
+                          <Image src={block.src} alt={block.caption || article.title} fill sizes="(min-width: 830px) 700px, 100vw" className="object-cover" />
+                        </div>
+                        {block.caption && <figcaption className="mt-3 text-[14px] text-muted">{block.caption}</figcaption>}
+                      </figure>
                     );
                   }
                   return <p key={index} className="text-[17px] leading-[1.8] text-char">{block.text}</p>;

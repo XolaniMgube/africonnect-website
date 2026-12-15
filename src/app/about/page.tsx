@@ -5,6 +5,7 @@ import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import TeamSection from "@/components/TeamSection";
+import { getTeam } from "@/lib/cms";
 import { ABOUT, VALUES } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -43,7 +44,9 @@ const PURPOSE = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const team = await getTeam();
+
   return (
     <main>
       {/* introduction */}
@@ -171,7 +174,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <TeamSection />
+      {team.length > 0 && <TeamSection team={team} />}
 
       {/* purpose and principles */}
       <section id="purpose" className="relative overflow-hidden bg-paper-2 py-20 md:py-[130px]">

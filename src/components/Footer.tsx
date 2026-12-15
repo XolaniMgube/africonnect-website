@@ -7,6 +7,7 @@ const COMPANY = [
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Our work" },
   { href: "/about", label: "About us" },
+  { href: "/resources", label: "Resources" },
   // { href: "/portal", label: "Client login" }, // disabled for now
 ];
 const SERVICES_LINKS = [

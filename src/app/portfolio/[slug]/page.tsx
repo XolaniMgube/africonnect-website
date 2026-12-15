@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
-import { PORTFOLIO, SERVICE_GROUPS, deliverablesOf } from "@/lib/content";
+import { getProjects } from "@/lib/cms";
+import { SERVICE_GROUPS, deliverablesOf } from "@/lib/content";
 
 const DOTS = {
   lime: "bg-lime-2",
@@ -14,20 +15,20 @@ const DOTS = {
   char: "bg-[#9d8cff]",
 } as const;
 
-export function generateStaticParams() {
-  return PORTFOLIO.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const project = PORTFOLIO.find((item) => item.slug === slug);
+  const project = (await getProjects()).find((item) => item.slug === slug);
   if (!project) return { title: "Project — AfriConnect" };
   return { title: `${project.name} — AfriConnect`, description: project.blurb };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = PORTFOLIO.find((item) => item.slug === slug);
+  const project = (await getProjects()).find((item) => item.slug === slug);
   if (!project) notFound();
   const deliverables = deliverablesOf(project);
 

@@ -5,6 +5,7 @@ import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import Reveal from "@/components/Reveal";
+import { getProjects } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Portfolio — AfriConnect",
@@ -30,7 +31,9 @@ const PRINCIPLES = [
   },
 ];
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const projects = await getProjects();
+
   return (
     <main>
       <section className="relative overflow-hidden bg-char-2 pb-0 pt-24 text-white">
@@ -119,7 +122,7 @@ export default function PortfolioPage() {
               work—not just the finished image.
             </p> */}
           </Reveal>
-          <PortfolioGrid />
+          <PortfolioGrid projects={projects} />
         </div>
       </section>
 
