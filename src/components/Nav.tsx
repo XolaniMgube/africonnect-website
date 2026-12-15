@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/resources", label: "Resources" },
 ];
 
 // mobile menu also lists Contact (desktop has the "Contact Us" button instead)

@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { TEAM } from "@/lib/content";
+import type { TeamMember } from "@/lib/content";
 import Reveal from "./Reveal";
 
-const MOBILE_CAROUSEL_MEMBERS = [...TEAM, TEAM[0]];
-
-export default function TeamSection() {
+export default function TeamSection({ team }: { team: TeamMember[] }) {
+  const MOBILE_CAROUSEL_MEMBERS = [...team, team[0]];
   const [activeSlide, setActiveSlide] = useState(0);
   const teamTrackRef = useRef<HTMLDivElement>(null);
 
@@ -22,7 +21,7 @@ export default function TeamSection() {
     const leftPadding =
       Number.parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
     track.scrollTo({ left: card.offsetLeft - leftPadding, behavior });
-    setActiveSlide(index % TEAM.length);
+    setActiveSlide(index % team.length);
   };
 
   useEffect(() => {
@@ -79,7 +78,7 @@ export default function TeamSection() {
         left: cardPositions[nextIndex],
         behavior: reducedMotionQuery.matches ? "auto" : "smooth",
       });
-      setActiveSlide(nextIndex % TEAM.length);
+      setActiveSlide(nextIndex % team.length);
     };
 
     const syncRotation = () => {
@@ -99,11 +98,11 @@ export default function TeamSection() {
       }
 
       scrollFrameId = window.requestAnimationFrame(() => {
-        setActiveSlide(getClosestIndex() % TEAM.length);
+        setActiveSlide(getClosestIndex() % team.length);
       });
 
       scrollSettleId = window.setTimeout(() => {
-        if (getClosestIndex() === TEAM.length) {
+        if (getClosestIndex() === team.length) {
           track.scrollTo({ left: getCardPositions()[0], behavior: "auto" });
           setActiveSlide(0);
         }
@@ -175,7 +174,7 @@ export default function TeamSection() {
           className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
         >
           {MOBILE_CAROUSEL_MEMBERS.map((member, index) => {
-            const isLoopClone = index === TEAM.length;
+            const isLoopClone = index === team.length;
             const initials = member.name
               .split(" ")
               .map((name) => name[0])
@@ -265,7 +264,7 @@ export default function TeamSection() {
           role="group"
           aria-label="Choose a team member slide"
         >
-          {TEAM.map((member, index) => (
+          {team.map((member, index) => (
             <button
               key={member.name}
               type="button"

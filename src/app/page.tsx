@@ -5,8 +5,10 @@ import Capabilities from "@/components/Capabilities";
 import AboutShowcase from "@/components/AboutShowcase";
 import Work from "@/components/Work";
 import CTA from "@/components/CTA";
+import { getProjects } from "@/lib/cms";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
   return (
     <main>
       <Hero />
@@ -14,7 +16,7 @@ export default function Home() {
       {/* <FeaturedCaseStudy /> */}
       {/* <Capabilities /> */}
       <AboutShowcase />
-      <Work />
+      <Work projects={projects} />
 
       <CTA
         title="Have a business problem technology can solve?"

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  PORTFOLIO,
   SERVICE_GROUPS,
   deliverablesOf,
   type Project,
@@ -42,19 +41,19 @@ const matches = (project: Project, filter: Filter) =>
   filter === "all" ||
   deliverablesOf(project).some((item) => item.service === filter);
 
-// Only offer toggles for services that have published work.
-const GROUPS = SERVICE_GROUPS.filter((group) =>
-  PORTFOLIO.some((project) => matches(project, group.id)),
-);
-
 const groupFor = (id: ServiceId) =>
   SERVICE_GROUPS.find((group) => group.id === id);
 
-// Counts clients, so a client with several services is never double-counted.
-const countFor = (filter: Filter) =>
-  PORTFOLIO.filter((project) => matches(project, filter)).length;
+export default function PortfolioGrid({ projects: all }: { projects: Project[] }) {
+  // Only offer toggles for services that have published work.
+  const GROUPS = SERVICE_GROUPS.filter((group) =>
+    all.some((project) => matches(project, group.id)),
+  );
 
-export default function PortfolioGrid() {
+  // Counts clients, so a client with several services is never double-counted.
+  const countFor = (filter: Filter) =>
+    all.filter((project) => matches(project, filter)).length;
+
   const [active, setActive] = useState<Filter>("all");
   const filterRowRef = useRef<HTMLDivElement>(null);
   const hasInteracted = useRef(false);
@@ -94,7 +93,7 @@ export default function PortfolioGrid() {
     window.history.replaceState(null, "", url);
   };
 
-  const projects = PORTFOLIO.filter((project) => matches(project, active));
+  const projects = all.filter((project) => matches(project, active));
   const activeName =
     active === "all" ? "all services" : groupFor(active)?.name;
 

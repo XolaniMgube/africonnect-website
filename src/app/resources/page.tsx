@@ -7,7 +7,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import ResourceList from "@/components/ResourceList";
 import Reveal from "@/components/Reveal";
 import { fmtDate } from "@/lib/format";
-import { ARTICLES } from "@/lib/content";
+import { getArticles } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Resources — AfriConnect",
@@ -42,8 +42,8 @@ const TOPICS = [
   },
 ];
 
-export default function ResourcesPage() {
-  const [featured, ...rest] = ARTICLES;
+export default async function ResourcesPage() {
+  const [featured, ...rest] = await getArticles();
 
   return (
     <main>
@@ -80,58 +80,60 @@ export default function ResourcesPage() {
             </div>
           </Reveal>
 
-          <Reveal className="lg:pl-4">
-            <Link
-              href={`/resources/${featured.slug}`}
-              className="group block overflow-hidden rounded-[24px] border border-white/15 bg-[#181b1e]/90 shadow-[0_35px_90px_rgba(0,0,0,.38)]"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden">
-                {featured.image && featured.imageAlt && (
-                  <Image
-                    src={featured.image}
-                    alt={featured.imageAlt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 48vw, 100vw"
-                    className="object-cover object-[center_38%] transition-transform duration-700 group-hover:scale-[1.025]"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/5" />
-                <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-char/70 px-3.5 py-2 font-display text-[10px] font-semibold uppercase tracking-[.9px] text-lime backdrop-blur-md">
-                  Featured article
-                </span>
-              </div>
-              <div className="p-7 md:p-8">
-                <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-white/40">
-                  <span>{featured.category}</span>
-                  <span>·</span>
-                  <span>{fmtDate(featured.date)}</span>
-                  <span>·</span>
-                  <span>{featured.readTime}</span>
-                </div>
-                <h2 className="mt-4 max-w-[580px] font-display text-[clamp(22px,2.6vw,31px)] font-bold leading-[1.12] tracking-[-.8px] text-white">
-                  {featured.title}
-                </h2>
-                <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-white/55">
-                  {featured.excerpt}
-                </p>
-                <div className="mt-6 flex items-center justify-between gap-5 border-t border-white/10 pt-5">
-                  <div>
-                    <p className="font-display text-[11px] font-semibold text-lime">
-                      {featured.author}
-                    </p>
-                    <p className="mt-0.5 text-[10.5px] text-white/35">
-                      {featured.authorTitle}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-2 font-display text-[12.5px] font-semibold text-white">
-                    Read article
-                    <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
+          {featured && (
+            <Reveal className="lg:pl-4">
+              <Link
+                href={`/resources/${featured.slug}`}
+                className="group block overflow-hidden rounded-[24px] border border-white/15 bg-[#181b1e]/90 shadow-[0_35px_90px_rgba(0,0,0,.38)]"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  {featured.image && featured.imageAlt && (
+                    <Image
+                      src={featured.image}
+                      alt={featured.imageAlt}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 48vw, 100vw"
+                      className="object-cover object-[center_38%] transition-transform duration-700 group-hover:scale-[1.025]"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/5" />
+                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-char/70 px-3.5 py-2 font-display text-[10px] font-semibold uppercase tracking-[.9px] text-lime backdrop-blur-md">
+                    Featured article
                   </span>
                 </div>
-              </div>
-            </Link>
-          </Reveal>
+                <div className="p-7 md:p-8">
+                  <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-white/40">
+                    <span>{featured.category}</span>
+                    <span>·</span>
+                    <span>{fmtDate(featured.date)}</span>
+                    <span>·</span>
+                    <span>{featured.readTime}</span>
+                  </div>
+                  <h2 className="mt-4 max-w-[580px] font-display text-[clamp(22px,2.6vw,31px)] font-bold leading-[1.12] tracking-[-.8px] text-white">
+                    {featured.title}
+                  </h2>
+                  <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-white/55">
+                    {featured.excerpt}
+                  </p>
+                  <div className="mt-6 flex items-center justify-between gap-5 border-t border-white/10 pt-5">
+                    <div>
+                      <p className="font-display text-[11px] font-semibold text-lime">
+                        {featured.author}
+                      </p>
+                      <p className="mt-0.5 text-[10.5px] text-white/35">
+                        {featured.authorTitle}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-2 font-display text-[12.5px] font-semibold text-white">
+                      Read article
+                      <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+          )}
         </div>
 
         <div className="relative z-[2] border-t border-white/10 bg-black/10">
@@ -168,7 +170,11 @@ export default function ResourcesPage() {
               works in every day.
             </p>
           </Reveal>
-          <ResourceList slugs={rest.map((article) => article.slug)} />
+          {rest.length > 0 ? (
+            <ResourceList articles={rest} />
+          ) : (
+            <p className="text-[16px] text-muted">{featured ? "More articles are on the way." : "Articles are on the way."}</p>
+          )}
         </div>
       </section>
 

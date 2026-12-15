@@ -3,18 +3,13 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ARTICLES } from "@/lib/content";
+import type { Article } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 
-const FILTERS = ["All", "Web", "Branding", "Print", "Consulting"] as const;
-type Filter = (typeof FILTERS)[number];
-
-export default function ResourceList({ slugs }: { slugs?: string[] }) {
-  const pool = useMemo(
-    () => (slugs ? ARTICLES.filter((a) => slugs.includes(a.slug)) : ARTICLES),
-    [slugs]
-  );
-  const [active, setActive] = useState<Filter>("All");
+export default function ResourceList({ articles: pool }: { articles: Article[] }) {
+  // Categories come from the articles themselves, in order of first use.
+  const FILTERS = useMemo(() => ["All", ...new Set(pool.map((a) => a.category))], [pool]);
+  const [active, setActive] = useState("All");
 
   const items = useMemo(
     () => (active === "All" ? pool : pool.filter((a) => a.category === active)),

@@ -2,22 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PORTFOLIO } from "@/lib/content";
+import type { Project } from "@/lib/content";
 import Arrow from "./Arrow";
 import Reveal from "./Reveal";
 import WorkVisual from "./WorkVisual";
 
-const SELECTED_SLUGS = [
-  "sekgabe-turnkey",
-  "mokaleng",
-  "slogan-studio",
-];
-
-const selected = SELECTED_SLUGS.map((slug) =>
-  PORTFOLIO.find((project) => project.slug === slug),
-).filter((project): project is NonNullable<typeof project> => Boolean(project));
-
-export default function Work() {
+export default function Work({ projects }: { projects: Project[] }) {
+  // Featured projects (Connect Admin), or the first three when none are featured.
+  const featured = projects.filter((project) => project.featured);
+  const selected = featured.length > 0 ? featured : projects.slice(0, 3);
   const [activeSlide, setActiveSlide] = useState(0);
   const workTrackRef = useRef<HTMLDivElement>(null);
 
