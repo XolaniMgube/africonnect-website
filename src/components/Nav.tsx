@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
+import EnquiryLink from "./EnquiryLink";
 import { CONTACT } from "@/lib/content";
 
 const LINKS = [
@@ -11,7 +12,7 @@ const LINKS = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/resources", label: "Resources" },
+  { href: "/resources", label: "Blog" },
 ];
 
 // mobile menu also lists Contact (desktop has the "Contact Us" button instead)
@@ -211,13 +212,12 @@ export default function Nav() {
             className="menu-item relative z-[2] px-5 pb-8 sm:px-[30px] sm:pb-10"
             style={{ animationDelay: `${0.06 * (MOBILE_LINKS.length + 1)}s` }}
           >
-            <Link
-              href="/contact#project-brief"
-              onClick={() => setOpen(false)}
+            <EnquiryLink
+              onOpen={() => setOpen(false)}
               className="flex items-center justify-center rounded-xl bg-lime px-6 py-4 font-display text-[16px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5"
             >
               Get a Quote
-            </Link>
+            </EnquiryLink>
             <div className="mt-6 flex flex-col gap-1.5 text-[14.5px] text-white/55">
               <a
                 href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}

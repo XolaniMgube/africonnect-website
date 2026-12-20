@@ -18,7 +18,7 @@ export default function AboutVisual() {
             AfriConnect · Vosloorus
           </span>
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium text-white/45">
-            Est. 2018
+            Est. 2020
           </span>
         </div>
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
+import EnquiryLink from "@/components/EnquiryLink";
 import Reveal from "@/components/Reveal";
 import ServiceIcon from "@/components/ServiceIcon";
 import { SERVICE_GROUPS } from "@/lib/content";
@@ -136,13 +137,13 @@ export default async function ServicePricingPage({
                 What each service may cost.
               </h2>
             </div>
-            <Link
-              href="/contact#project-brief"
+            <EnquiryLink
+              service={group.id}
               className="group inline-flex w-fit items-center gap-2 rounded-lg bg-char px-5 py-3 font-display text-[13px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-ink"
             >
               Request an exact quote
               <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            </EnquiryLink>
           </Reveal>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -165,13 +166,13 @@ export default async function ServicePricingPage({
                     <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
                       {item.desc}
                     </p>
-                    <Link
-                      href="/contact#project-brief"
+                    <EnquiryLink
+                      service={group.id}
                       className={`group mt-auto inline-flex items-center gap-2 pt-7 font-display text-[13px] font-semibold ${theme.text}`}
                     >
                       Ask about this service
                       <Arrow className="transition-transform group-hover:translate-x-1" />
-                    </Link>
+                    </EnquiryLink>
                   </div>
                 </article>
               </Reveal>
@@ -209,6 +210,7 @@ export default async function ServicePricingPage({
       </section>
 
       <CTA
+        service={group.id}
         title="Need a price for your exact brief?"
         text="Tell us what you need and we'll turn it into one clear, practical quote."
         buttonLabel="Request a quote"

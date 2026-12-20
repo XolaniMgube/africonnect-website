@@ -9,7 +9,7 @@ const SOLUTIONS = [
   {
     num: "01",
     name: "Brand & design",
-    href: "/services#brand",
+    href: "/services/brand",
     blurb:
       "Distinctive identities and everyday creative that make your business clear, recognisable and consistent.",
     tags: ["Logo & identity", "Graphic design", "Brand strategy"],
@@ -21,7 +21,7 @@ const SOLUTIONS = [
   {
     num: "02",
     name: "Print & signage",
-    href: "/services#print",
+    href: "/services/print",
     blurb:
       "Well-made print and physical branding, from everyday business materials to large-format visibility.",
     tags: ["Business stationery", "Marketing print", "Signage & banners"],
@@ -33,7 +33,7 @@ const SOLUTIONS = [
   {
     num: "03",
     name: "Websites & Dashboards",
-    href: "/services#websites",
+    href: "/services/websites",
     blurb:
       "Professional digital experiences that build trust, generate enquiries and make it easier to buy.",
     tags: ["Business websites", "Online stores", "Dashboards & portals"],
@@ -45,7 +45,7 @@ const SOLUTIONS = [
   {
     num: "04",
     name: "Business systems",
-    href: "/services#business",
+    href: "/services/business",
     blurb:
       "Practical systems, registrations and business support that simplify operations and keep you moving.",
     tags: ["Business registration", "Business profile", "CIPC & compliance"],
@@ -231,7 +231,7 @@ export default function Services() {
 
         <div
           ref={servicesTrackRef}
-          className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+          className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto overflow-y-hidden px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
           aria-label="Service categories"
         >
           {SOLUTIONS.map((solution, index) => {

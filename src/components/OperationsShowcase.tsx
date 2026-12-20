@@ -48,7 +48,7 @@ export default function OperationsShowcase() {
           </ul>
 
           <Link
-            href="/services#business"
+            href="/services/business"
             className="group mt-9 inline-flex items-center gap-2.5 font-display text-[15px] font-semibold text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
           >
             Explore business & systems

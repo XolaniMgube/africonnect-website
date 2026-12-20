@@ -269,6 +269,9 @@ export const deliverablesOf = (project: Project): Deliverable[] =>
       SERVICE_GROUPS.findIndex((group) => group.id === b.service),
   );
 
+// The live address, used for links people share.
+export const SITE_URL = "https://www.africonnectsolutions.co.za";
+
 export const CONTACT = {
   address: "20978 Mercury Street, Vosloorus, Boksburg, 1475",
   phone: "+27 69 796 1882",
@@ -300,7 +303,7 @@ export const ABOUT = {
     "Two AfriConnect team members working together in the Vosloorus office",
   // short narrative shown in the "who we are" block
   story: [
-    "AfriConnect was founded in 2018 in Vosloorus to solve a problem too many small businesses face: being passed from one supplier to the next — one for the logo, another for the website, a third for printing, and someone else for IT. No single partner was accountable for the whole picture.",
+    "AfriConnect was founded in 2020 in Vosloorus to solve a problem too many small businesses face: being passed from one supplier to the next — one for the logo, another for the website, a third for printing, and someone else for IT. No single partner was accountable for the whole picture.",
     "So we built the team we felt was missing. Designers, developers, print specialists and business advisors working under one roof — aligned, communicating, and moving in the same direction. One brief, one team, one point of contact.",
     "Today, we support businesses across brand, print, web and day-to-day systems. We remain local, hands-on and personally invested in every client we serve.",
   ],
@@ -311,7 +314,7 @@ export const ABOUT = {
 };
 
 export const STATS = [
-  { n: "2018", l: "Founded in Vosloorus" },
+  { n: "2020", l: "Founded in Vosloorus" },
   { n: "4", l: "Connected disciplines" },
   { n: "20+", l: "Specialist services" },
   { n: "100%", l: "Black-owned business" },
@@ -359,7 +362,7 @@ export type TeamMember = {
 export const COMPANY_PROFILE = [
   { k: "Registered name", v: "AfriConnect Solutions (Pty) Ltd" },
   { k: "Trading as", v: "AfriConnect" },
-  { k: "Founded", v: "2018" },
+  { k: "Founded", v: "2020" },
   { k: "Registration no.", v: "2018/000000/07" },
   { k: "Director", v: "Sipho Khumalo" },
   { k: "Head office", v: "Vosloorus, Boksburg, Gauteng" },
@@ -546,6 +549,9 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     ],
   },
 ];
+
+// Choices under "What do you need?" in the enquiry form.
+export const ENQUIRY_SERVICES = [...SERVICE_GROUPS.map((group) => group.name), "Not sure / a mix"];
 
 // Optional starter bundles shown below the catalogue. Prices are placeholders.
 export const BUNDLES = [

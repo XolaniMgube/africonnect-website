@@ -38,38 +38,14 @@ a {
   background-size: 20px 20px;
 }
 
-/* stable dimensions for the art-directed portfolio cards */
-.work-card {
-  min-height: 540px;
-}
+/* fixed image height for the home page portfolio cards */
 .work-card-visual {
   height: 310px;
 }
 
 @media (max-width: 767px) {
-  .work-card {
-    min-height: 430px;
-  }
-
   .work-card-visual {
     height: 235px;
-  }
-}
-
-@keyframes service-panel-enter {
-  from {
-    opacity: 0.65;
-    transform: translateX(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (max-width: 639px) {
-  .service-panel-enter {
-    animation: service-panel-enter 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 
@@ -160,8 +136,7 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .menu-overlay,
   .menu-item,
-  .page-enter,
-  .service-panel-enter {
+  .page-enter {
     animation: none !important;
   }
 

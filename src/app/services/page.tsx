@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
+import EnquiryLink from "@/components/EnquiryLink";
 import PricingExplorer from "@/components/PricingExplorer";
 import Reveal from "@/components/Reveal";
 import ServicesExplorer from "@/components/ServicesExplorer";
@@ -56,13 +57,12 @@ export default function ServicesPage() {
                 Explore services
                 <Arrow stroke="#1A1C1F" className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link
-                href="/contact#project-brief"
+              <EnquiryLink
                 className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/15 bg-white/[.04] px-5 py-3.5 font-display text-[15px] font-semibold text-white sm:border-0 sm:bg-transparent sm:px-2 sm:py-3"
               >
                 Discuss a project
                 <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
-              </Link>
+              </EnquiryLink>
             </div>
           </Reveal>
 
@@ -90,7 +90,8 @@ export default function ServicesPage() {
 
       <section
         id="service-explorer"
-        className="relative overflow-hidden bg-paper-2 py-20 md:py-[130px]"
+        // clip, not hidden: hidden would stop the services menu from sticking.
+        className="relative overflow-clip bg-paper-2 py-20 md:py-[130px]"
       >
         <div className="dot-tex pointer-events-none absolute inset-0 opacity-25" />
         <div className="pointer-events-none absolute -right-32 top-20 h-[460px] w-[460px] rounded-full bg-lime/10 blur-[120px]" />
@@ -100,7 +101,7 @@ export default function ServicesPage() {
             <div>
               <span className="mb-[18px] inline-flex items-center gap-2.5 font-display text-[12.5px] font-semibold uppercase tracking-[1.5px] text-olive">
                 <i className="h-1.5 w-1.5 rounded-full bg-lime-2" />
-                Explore the disciplines
+                Our services
               </span>
               <h2 className="max-w-[690px] font-display text-[clamp(36px,4.8vw,56px)] font-extrabold leading-[1.02] tracking-[-1.8px] text-ink">
                 How can we be of service.
@@ -112,9 +113,7 @@ export default function ServicesPage() {
             </p> */}
           </Reveal>
 
-          <Reveal>
-            <ServicesExplorer />
-          </Reveal>
+          <ServicesExplorer />
         </div>
       </section>
 

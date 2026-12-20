@@ -171,7 +171,7 @@ export default function TeamSection({ team }: { team: TeamMember[] }) {
         <div
           ref={teamTrackRef}
           aria-label="AfriConnect team members"
-          className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
+          className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto overflow-y-hidden px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
         >
           {MOBILE_CAROUSEL_MEMBERS.map((member, index) => {
             const isLoopClone = index === team.length;

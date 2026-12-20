@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import HashScroll from "@/components/HashScroll";
+import EnquiryDialog from "@/components/EnquiryDialog";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -49,6 +50,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsAppButton />
+        <EnquiryDialog />
       </body>
     </html>
   );

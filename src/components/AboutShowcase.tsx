@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 import { ABOUT } from "@/lib/content";
 
 const STORY_POINTS = [
-  "Founded in Vosloorus in 2018",
+  "Founded in Vosloorus in 2020",
   "Designers, print specialists, developers and advisors",
   "One brief, one team and one point of contact",
 ];
@@ -35,7 +35,7 @@ export default function AboutShowcase() {
             Who we are . . .
           </h2>
           <p className="mt-6 max-w-[560px] text-[15.5px] leading-relaxed text-white/65 sm:text-[17px]">
-            AfriConnect began in 2018, shaped by young Black founders from Vosloorus and a firsthand view of the market: ambitious people and businesses were not short of ideas—they needed dependable support to bring them to life.
+            AfriConnect began in 2020, shaped by young Black founders from Vosloorus and a firsthand view of the market: ambitious people and businesses were not short of ideas—they needed dependable support to bring them to life.
           </p>
 
           <ul className="mt-8 space-y-4">

@@ -7,14 +7,14 @@ const COMPANY = [
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Our work" },
   { href: "/about", label: "About us" },
-  { href: "/resources", label: "Resources" },
+  { href: "/resources", label: "Blog" },
   // { href: "/portal", label: "Client login" }, // disabled for now
 ];
 const SERVICES_LINKS = [
-  { href: "/services#brand", label: "Brand & design" },
-  { href: "/services#print", label: "Print & signage" },
-  { href: "/services#websites", label: "Websites & e-commerce" },
-  { href: "/services#business", label: "Business & systems" },
+  { href: "/services/brand", label: "Brand & design" },
+  { href: "/services/print", label: "Print & signage" },
+  { href: "/services/websites", label: "Websites & e-commerce" },
+  { href: "/services/business", label: "Business & systems" },
 ];
 
 export default function Footer() {
@@ -28,7 +28,7 @@ export default function Footer() {
             </div>
             <p className="max-w-[290px] text-[14.5px] text-white/60">
               Helping small and big businesses adapt to the new way of doing
-              business — since 2018.
+              business — since 2020.
             </p>
           </div>
 

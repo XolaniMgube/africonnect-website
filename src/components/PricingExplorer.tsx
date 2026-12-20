@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { SERVICE_GROUPS } from "@/lib/content";
 import Arrow from "./Arrow";
+import EnquiryLink from "./EnquiryLink";
 import ServiceIcon from "./ServiceIcon";
 
 const THEME = {
@@ -54,7 +55,7 @@ export default function PricingExplorer() {
   return (
     <div>
       <div
-        className="flex snap-x gap-2 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x gap-2 overflow-x-auto overflow-y-hidden pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label="Pricing categories"
       >
@@ -174,13 +175,13 @@ export default function PricingExplorer() {
               Full pricing details
               <Arrow className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link
-              href="/contact#project-brief"
+            <EnquiryLink
+              service={active.id}
               className="group inline-flex items-center gap-2 rounded-lg bg-char px-4 py-2.5 font-display text-[12.5px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-ink"
             >
               Request a quote
               <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            </EnquiryLink>
           </div>
         </div>
       </div>

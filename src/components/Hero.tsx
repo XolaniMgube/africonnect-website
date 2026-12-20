@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Arrow from "./Arrow";
+import EnquiryLink from "./EnquiryLink";
 import Globe from "./Globe";
 
 const PROOF = [
-  { value: "Since 2018", label: "Building for South African businesses" },
+  { value: "Since 2020", label: "Building for South African businesses" },
   { value: "20+", label: "Specialist services" },
   { value: "One team", label: "From first brief to ongoing support" },
 ];
@@ -35,7 +36,7 @@ export default function Hero() {
               <i className="h-[5px] w-[5px] rounded-full bg-lime" />
               <i className="h-[5px] w-[5px] rounded-full bg-lime" />
             </span>
-            Your best solution. Est 2018
+            Your best solution. Est 2020
           </span>
 
           <div className="flex flex-1 items-center justify-center py-6 sm:block sm:py-0">
@@ -52,13 +53,12 @@ export default function Hero() {
             </p>
 
             <div className="mt-4 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <Link
-                href="/contact#project-brief"
+              <EnquiryLink
                 className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-lime px-[30px] py-[15px] font-display text-[15px] font-semibold text-ink shadow-[0_12px_30px_rgba(163,217,85,.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(163,217,85,.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
               >
                 Discuss your project
                 <Arrow stroke="#1A1C1F" />
-              </Link>
+              </EnquiryLink>
               <Link
                 href="/portfolio#selected-work"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/15 bg-white/[.045] px-[30px] py-[14px] font-display text-[15px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:border-transparent sm:bg-transparent sm:px-2 sm:py-3 sm:backdrop-blur-none"
