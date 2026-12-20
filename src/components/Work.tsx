@@ -162,7 +162,7 @@ export default function Work({ projects }: { projects: Project[] }) {
 
         <div
           ref={workTrackRef}
-          className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-[22px] md:overflow-visible md:px-0 md:pb-0"
+          className="relative -mx-[30px] flex snap-x snap-mandatory scroll-px-[30px] gap-4 overflow-x-auto overflow-y-hidden px-[30px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-[22px] md:overflow-visible md:px-0 md:pb-0"
           aria-label="Selected work projects"
         >
           {selected.map((project) => {
@@ -173,7 +173,7 @@ export default function Work({ projects }: { projects: Project[] }) {
               <Reveal key={project.slug} className="w-[74vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none">
                 <Link
                   href={`/portfolio/${project.slug}`}
-                  className="work-card group flex flex-col overflow-hidden rounded-[22px] border border-[var(--line)] shadow-[0_14px_35px_rgba(52,55,59,.07)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_55px_rgba(52,55,59,.14)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[var(--line)] shadow-[0_14px_35px_rgba(52,55,59,.07)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_55px_rgba(52,55,59,.14)]"
                 >
                   <div className="work-card-visual relative shrink-0 overflow-hidden">
                     <WorkVisual project={project} />

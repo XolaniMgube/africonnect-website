@@ -6,44 +6,20 @@ import CTA from "@/components/CTA";
 import NewsletterForm from "@/components/NewsletterForm";
 import ResourceList from "@/components/ResourceList";
 import Reveal from "@/components/Reveal";
+import ShareButton from "@/components/ShareButton";
 import { fmtDate } from "@/lib/format";
 import { getArticles } from "@/lib/cms";
 
 export const metadata: Metadata = {
-  title: "Resources — AfriConnect",
+  title: "Blog — AfriConnect",
   description:
-    "Practical articles and ideas for South African businesses working across brand, print, websites and systems.",
+    "Insights and practical advice for South African businesses, from the AfriConnect community.",
 };
 
-const TOPICS = [
-  {
-    name: "Branding",
-    text: "Identity, consistency and the decisions that make a business easier to recognise.",
-    color: "bg-lime",
-    textColor: "text-lime",
-  },
-  {
-    name: "Print",
-    text: "Production, campaigns and how physical communication can work harder.",
-    color: "bg-[#f0a35b]",
-    textColor: "text-[#f0a35b]",
-  },
-  {
-    name: "Web",
-    text: "Websites, online selling and the practical choices behind a useful digital presence.",
-    color: "bg-brand",
-    textColor: "text-brand",
-  },
-  {
-    name: "Consulting",
-    text: "Registration, planning and clear guidance for running a more capable business.",
-    color: "bg-[#9d8cff]",
-    textColor: "text-[#b9adff]",
-  },
-];
-
 export default async function ResourcesPage() {
-  const [featured, ...rest] = await getArticles();
+  const articles = await getArticles();
+  // The first article in Connect Admin order is featured; it also stays in the list below.
+  const featured = articles[0];
 
   return (
     <main>
@@ -63,18 +39,18 @@ export default async function ResourcesPage() {
               Ideas · Guides · Perspective
             </span>
             <h1 className="max-w-[650px] font-display text-[clamp(44px,6vw,70px)] font-extrabold leading-[.98] tracking-[-2.5px] text-white">
-              Useful thinking for <span className="text-lime">better business.</span>
+              The AfriConnect <span className="text-lime">blog.</span>
             </h1>
             <p className="mt-7 max-w-[580px] text-[clamp(17px,1.8vw,19px)] leading-relaxed text-white/65">
-              Practical ideas drawn from the work—written to help business
-              owners make clearer decisions across brand, print, web and systems.
+              Insights and practical advice for South African businesses, from
+              the AfriConnect community.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href="#resource-library"
+                href="#articles"
                 className="group inline-flex items-center gap-2.5 rounded-lg bg-lime px-[28px] py-[15px] font-display text-[15px] font-semibold text-ink transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(163,217,85,.28)]"
               >
-                Browse resources
+                Browse articles
                 <Arrow stroke="#1A1C1F" className="transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -82,98 +58,78 @@ export default async function ResourcesPage() {
 
           {featured && (
             <Reveal className="lg:pl-4">
-              <Link
-                href={`/resources/${featured.slug}`}
-                className="group block overflow-hidden rounded-[24px] border border-white/15 bg-[#181b1e]/90 shadow-[0_35px_90px_rgba(0,0,0,.38)]"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  {featured.image && featured.imageAlt && (
-                    <Image
-                      src={featured.image}
-                      alt={featured.imageAlt}
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 48vw, 100vw"
-                      className="object-cover object-[center_38%] transition-transform duration-700 group-hover:scale-[1.025]"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/5" />
-                  <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-char/70 px-3.5 py-2 font-display text-[10px] font-semibold uppercase tracking-[.9px] text-lime backdrop-blur-md">
-                    Featured article
-                  </span>
-                </div>
-                <div className="p-7 md:p-8">
-                  <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-white/40">
-                    <span>{featured.category}</span>
-                    <span>·</span>
-                    <span>{fmtDate(featured.date)}</span>
-                    <span>·</span>
-                    <span>{featured.readTime}</span>
-                  </div>
-                  <h2 className="mt-4 max-w-[580px] font-display text-[clamp(22px,2.6vw,31px)] font-bold leading-[1.12] tracking-[-.8px] text-white">
-                    {featured.title}
-                  </h2>
-                  <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-white/55">
-                    {featured.excerpt}
-                  </p>
-                  <div className="mt-6 flex items-center justify-between gap-5 border-t border-white/10 pt-5">
-                    <div>
-                      <p className="font-display text-[11px] font-semibold text-lime">
-                        {featured.author}
-                      </p>
-                      <p className="mt-0.5 text-[10.5px] text-white/35">
-                        {featured.authorTitle}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-2 font-display text-[12.5px] font-semibold text-white">
-                      Read article
-                      <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
+              <div className="relative">
+                <Link
+                  href={`/resources/${featured.slug}`}
+                  className="group block overflow-hidden rounded-[24px] border border-white/15 bg-[#181b1e]/90 shadow-[0_35px_90px_rgba(0,0,0,.38)]"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    {featured.image && featured.imageAlt && (
+                      <Image
+                        src={featured.image}
+                        alt={featured.imageAlt}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        className="object-cover object-[center_38%] transition-transform duration-700 group-hover:scale-[1.025]"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/5" />
+                    <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-char/70 px-3.5 py-2 font-display text-[10px] font-semibold uppercase tracking-[.9px] text-lime backdrop-blur-md">
+                      Featured article
                     </span>
                   </div>
-                </div>
-              </Link>
+                  <div className="p-7 md:p-8">
+                    <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-white/40">
+                      <span>{featured.category}</span>
+                      <span>·</span>
+                      <span>{fmtDate(featured.date)}</span>
+                      <span>·</span>
+                      <span>{featured.readTime}</span>
+                    </div>
+                    <h2 className="mt-4 max-w-[580px] font-display text-[clamp(22px,2.6vw,31px)] font-bold leading-[1.12] tracking-[-.8px] text-white">
+                      {featured.title}
+                    </h2>
+                    <p className="mt-3 line-clamp-2 text-[14px] leading-relaxed text-white/55">
+                      {featured.excerpt}
+                    </p>
+                    <div className="mt-6 flex items-center justify-between gap-5 border-t border-white/10 pt-5">
+                      <div>
+                        <p className="font-display text-[11px] font-semibold text-lime">
+                          {featured.author}
+                        </p>
+                        <p className="mt-0.5 text-[10.5px] text-white/35">
+                          {featured.authorTitle}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-2 font-display text-[12.5px] font-semibold text-white">
+                        Read article
+                        <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+                <ShareButton
+                  slug={featured.slug}
+                  title={featured.title}
+                  className="absolute right-4 top-4 z-[2] grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-char/70 text-white backdrop-blur-md transition-colors duration-200 hover:bg-lime hover:text-ink"
+                />
+              </div>
             </Reveal>
           )}
         </div>
-
-        <div className="relative z-[2] border-t border-white/10 bg-black/10">
-          <div className="mx-auto grid max-w-site divide-y divide-white/10 px-[30px] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {[
-              ["Practical", "Ideas you can apply"],
-              ["Local context", "Written for South African business"],
-              ["No jargon", "Clear enough to act on"],
-            ].map(([value, label], index) => (
-              <div key={value} className={`py-6 sm:px-7 ${index === 0 ? "sm:pl-0" : ""}`}>
-                <p className="font-display text-[15px] font-bold text-white">{value}</p>
-                <p className="mt-1 text-[12.5px] text-white/45">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
-      <section id="resource-library" className="relative overflow-hidden bg-paper-2 py-[110px] md:py-[130px]">
+      <section id="articles" className="relative scroll-mt-12 overflow-hidden bg-paper-2 pb-[90px] pt-16 md:pb-[110px] md:pt-20">
         <div className="dot-tex pointer-events-none absolute inset-0 opacity-25" />
         <div className="relative z-[2] mx-auto max-w-site px-[30px]">
-          <Reveal className="mb-14 grid gap-7 lg:grid-cols-[1fr_.72fr] lg:items-end">
-            <div>
-              <span className="mb-[18px] inline-flex items-center gap-2.5 font-display text-[12.5px] font-semibold uppercase tracking-[1.5px] text-olive">
-                <i className="h-1.5 w-1.5 rounded-full bg-lime-2" />
-                Resource library
-              </span>
-              <h2 className="max-w-[700px] font-display text-[clamp(36px,4.8vw,56px)] font-extrabold leading-[1.02] tracking-[-1.8px] text-ink">
-                Browse practical thinking.
-              </h2>
-            </div>
-            <p className="max-w-[480px] text-[16px] leading-relaxed text-muted lg:justify-self-end">
-              Short, useful reads across the same four disciplines our team
-              works in every day.
-            </p>
-          </Reveal>
-          {rest.length > 0 ? (
-            <ResourceList articles={rest} />
+          <h2 className="mb-7 font-display text-[24px] font-bold tracking-[-.6px] text-ink md:mb-9 md:text-[28px]">
+            All articles
+          </h2>
+          {articles.length > 0 ? (
+            <ResourceList articles={articles} />
           ) : (
-            <p className="text-[16px] text-muted">{featured ? "More articles are on the way." : "Articles are on the way."}</p>
+            <p className="text-[16px] text-muted">Articles are on the way.</p>
           )}
         </div>
       </section>
@@ -185,36 +141,19 @@ export default async function ResourcesPage() {
             <div>
               <span className="mb-[18px] inline-flex items-center gap-2.5 font-display text-[12.5px] font-semibold uppercase tracking-[1.5px] text-lime">
                 <i className="h-1.5 w-1.5 rounded-full bg-lime" />
-                The subjects
+                Our writers
               </span>
               <h2 className="font-display text-[clamp(34px,4.5vw,52px)] font-extrabold leading-[1.02] tracking-[-1.7px] text-white">
-                What we write about.
+                Written by business leaders.
               </h2>
             </div>
             <p className="max-w-[480px] text-[16px] leading-relaxed text-white/50 lg:justify-self-end">
-              The decisions behind how a business looks, communicates, sells
-              and operates.
+              Articles from the AfriConnect team and other business leaders, on
+              what they have learned building and running a business.
             </p>
           </Reveal>
 
-          <div className="grid border-y border-white/10 md:grid-cols-2 lg:grid-cols-4">
-            {TOPICS.map((topic, index) => (
-              <Reveal key={topic.name}>
-                <article className={`py-8 md:min-h-[220px] md:px-7 ${index > 0 ? "border-t border-white/10 md:border-l md:border-t-0" : "md:pl-0"}`}>
-                  <div className="flex items-center justify-between">
-                    <span className={`font-display text-[10px] font-bold ${topic.textColor}`}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <i className={`h-px w-7 ${topic.color}`} />
-                  </div>
-                  <h3 className="mt-6 font-display text-[18px] font-bold text-white">{topic.name}</h3>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-white/45">{topic.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="mt-14">
+          <Reveal>
             <div className="grid gap-7 rounded-[22px] border border-white/10 bg-char p-7 md:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <h3 className="font-display text-[25px] font-bold tracking-[-.7px] text-white">

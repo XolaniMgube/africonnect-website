@@ -1,49 +1,18 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
+import ShareButton from "./ShareButton";
 
-export default function ResourceList({ articles: pool }: { articles: Article[] }) {
-  // Categories come from the articles themselves, in order of first use.
-  const FILTERS = useMemo(() => ["All", ...new Set(pool.map((a) => a.category))], [pool]);
-  const [active, setActive] = useState("All");
-
-  const items = useMemo(
-    () => (active === "All" ? pool : pool.filter((a) => a.category === active)),
-    [active, pool]
-  );
-
+export default function ResourceList({ articles }: { articles: Article[] }) {
   return (
-    <div>
-      <div className="mb-10 flex flex-wrap gap-2.5 border-b border-char/10 pb-6">
-        {FILTERS.map((f) => {
-          const on = active === f;
-          return (
-            <button
-              key={f}
-              onClick={() => setActive(f)}
-              className={`rounded-full border px-[17px] py-2 font-display text-[12.5px] font-semibold transition-all duration-200 ${
-                on
-                  ? "border-char bg-char text-white shadow-[0_8px_18px_rgba(52,55,59,.14)]"
-                  : "border-char/10 bg-white text-char hover:border-char/25"
-              }`}
-            >
-              {f}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((a, index) => (
-          <Link
-            key={a.slug}
-            href={`/resources/${a.slug}`}
-            className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-char/10 bg-white shadow-[0_10px_28px_rgba(52,55,59,.055)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(52,55,59,.11)]"
-          >
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {articles.map((a, index) => (
+        <div
+          key={a.slug}
+          className="group relative overflow-hidden rounded-[20px] border border-char/10 bg-white shadow-[0_10px_28px_rgba(52,55,59,.055)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(52,55,59,.11)]"
+        >
+          <Link href={`/resources/${a.slug}`} className="flex h-full flex-col">
             <div className={`relative aspect-[16/9] bg-gradient-to-br ${a.grad}`}>
               {a.image && a.imageAlt && (
                 <Image
@@ -65,9 +34,11 @@ export default function ResourceList({ articles: pool }: { articles: Article[] }
               {a.image && (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
               )}
-              <span className="absolute left-4 top-4 rounded-full bg-black/25 px-3 py-1 font-display text-[11.5px] font-semibold uppercase tracking-[1px] text-lime backdrop-blur-sm">
-                {a.category}
-              </span>
+              {a.category && (
+                <span className="absolute left-4 top-4 rounded-full bg-char/70 px-3 py-1 font-display text-[11.5px] font-semibold uppercase tracking-[1px] text-lime backdrop-blur-sm">
+                  {a.category}
+                </span>
+              )}
             </div>
             <div className="flex flex-1 flex-col p-7">
               <span className="mb-5 font-display text-[10px] font-bold text-lime-2">
@@ -104,8 +75,13 @@ export default function ResourceList({ articles: pool }: { articles: Article[] }
               </span>
             </div>
           </Link>
-        ))}
-      </div>
+          <ShareButton
+            slug={a.slug}
+            title={a.title}
+            className="absolute right-4 top-4 z-[2] grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-char/70 text-white backdrop-blur-md transition-colors duration-200 hover:bg-lime hover:text-ink"
+          />
+        </div>
+      ))}
     </div>
   );
 }

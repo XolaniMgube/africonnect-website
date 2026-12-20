@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
+import ShareButton from "@/components/ShareButton";
 import { getArticles } from "@/lib/cms";
+import { SITE_URL } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 
 export async function generateStaticParams() {
@@ -16,7 +18,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = (await getArticles()).find((item) => item.slug === slug);
   if (!article) return { title: "Article — AfriConnect" };
-  return { title: `${article.title} — AfriConnect`, description: article.excerpt };
+  // Resized by the live site: WhatsApp skips large preview images.
+  const images = article.image
+    ? [{ url: `${SITE_URL}/_next/image?url=${encodeURIComponent(article.image)}&w=828&q=75`, alt: article.imageAlt }]
+    : undefined;
+  return {
+    title: `${article.title} — AfriConnect`,
+    description: article.excerpt,
+    // The preview shown when the article is shared.
+    openGraph: {
+      type: "article",
+      siteName: "AfriConnect",
+      url: `${SITE_URL}/resources/${slug}`,
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: article.date,
+      images,
+    },
+    twitter: { card: images ? "summary_large_image" : "summary" },
+  };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,7 +58,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <nav aria-label="Breadcrumb" className="mx-auto flex h-14 max-w-site items-center gap-2.5 overflow-hidden px-[30px] font-display text-[11px] font-semibold">
             <Link href="/" className="shrink-0 text-white/35 transition-colors hover:text-lime">Home</Link>
             <span className="text-white/18">/</span>
-            <Link href="/resources" className="shrink-0 text-white/55 transition-colors hover:text-lime">Resources</Link>
+            <Link href="/resources" className="shrink-0 text-white/55 transition-colors hover:text-lime">Blog</Link>
             <span className="text-white/18">/</span>
             <span className="truncate text-lime">Article</span>
           </nav>
@@ -47,8 +67,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="relative z-[2] mx-auto grid max-w-site items-center gap-12 px-[30px] py-[72px] lg:min-h-[600px] lg:grid-cols-[1fr_.82fr] lg:gap-16 lg:py-[82px]">
           <Reveal>
             <span className="block font-display text-[11px] font-semibold uppercase tracking-[1.4px] text-lime">Article {String(articleNumber).padStart(2, "0")} · {article.category}</span>
-            <h1 className="mt-5 max-w-[780px] font-display text-[clamp(40px,5.2vw,64px)] font-extrabold leading-[1] tracking-[-2.2px] text-white">{article.title}</h1>
-            <p className="mt-7 max-w-[690px] text-[17px] leading-relaxed text-white/60">{article.excerpt}</p>
+            <h1 className="mt-5 max-w-[780px] font-display text-[32px] font-extrabold leading-[1.08] tracking-[-1.2px] sm:text-[clamp(40px,5.2vw,64px)] sm:leading-[1] sm:tracking-[-2.2px] text-white">{article.title}</h1>
+            <p className="mt-5 max-w-[690px] text-[15px] sm:mt-7 sm:text-[17px] leading-relaxed text-white/60">{article.excerpt}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12.5px] text-white/42">
               {article.author && (
                 <>
@@ -59,6 +79,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               )}
               <span>{fmtDate(article.date)}</span>
             </div>
+            <ShareButton
+              slug={article.slug}
+              title={article.title}
+              label="Share"
+              className="mt-7 inline-flex h-11 items-center gap-2.5 rounded-full border border-white/20 bg-white/[.06] px-5 font-display text-[14px] font-semibold text-white transition-colors duration-200 hover:border-lime hover:bg-lime hover:text-ink"
+            />
           </Reveal>
 
           <Reveal>
@@ -75,7 +101,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                         <i className="h-2 w-2 rounded-full bg-[#f0b44d]" />
                         <i className="h-2 w-2 rounded-full bg-lime" />
                       </span>
-                      <span className="font-display text-[9px] font-semibold uppercase tracking-[1px] text-white/35">resources.africonnect</span>
+                      <span className="font-display text-[9px] font-semibold uppercase tracking-[1px] text-white/35">blog.africonnect</span>
                     </div>
                     <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
                       <span className="font-display text-[10px] font-semibold uppercase tracking-[1.1px] text-lime">{article.category} perspective</span>
@@ -110,21 +136,21 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <article className="relative overflow-hidden bg-paper-2 py-[105px] md:py-[125px]">
         <div className="dot-tex pointer-events-none absolute inset-0 opacity-25" />
-        <div className="relative z-[2] mx-auto max-w-[830px] px-[30px]">
+        <div className="relative z-[2] mx-auto max-w-[830px] px-4 sm:px-[30px]">
           <Reveal>
-            <div className="rounded-[22px] border border-char/10 bg-white px-7 py-9 shadow-[0_18px_48px_rgba(52,55,59,.06)] sm:px-11 sm:py-12 md:px-16 md:py-16">
-              <p className="mb-11 border-b border-char/10 pb-10 text-[20px] font-medium leading-[1.65] text-char">{article.excerpt}</p>
-              <div className="space-y-7">
+            <div className="rounded-[22px] border border-char/10 bg-white px-5 py-7 shadow-[0_18px_48px_rgba(52,55,59,.06)] sm:px-11 sm:py-12 md:px-16 md:py-16">
+              <p className="mb-7 border-b border-char/10 pb-7 text-[16px] font-medium leading-[1.6] sm:mb-11 sm:pb-10 sm:text-[20px] sm:leading-[1.65] text-char">{article.excerpt}</p>
+              <div className="space-y-5 sm:space-y-7">
                 {article.body.map((block, index) => {
                   if (block.t === "h") {
-                    return <h2 key={index} className="pt-5 font-display text-[clamp(27px,3.4vw,35px)] font-extrabold leading-[1.1] tracking-[-.9px] text-ink">{block.text}</h2>;
+                    return <h2 key={index} className="pt-3 font-display text-[21px] font-extrabold leading-[1.2] tracking-[-.5px] sm:pt-5 sm:text-[clamp(27px,3.4vw,35px)] sm:leading-[1.1] sm:tracking-[-.9px] text-ink">{block.text}</h2>;
                   }
                   if (block.t === "ul") {
                     return (
-                      <ul key={index} className="space-y-4">
+                      <ul key={index} className="space-y-3 sm:space-y-4">
                         {block.items.map((item) => (
-                          <li key={item} className="grid grid-cols-[18px_1fr] gap-3 text-[17px] leading-[1.7] text-char">
-                            <span className="mt-[11px] h-1.5 w-1.5 rounded-full bg-lime-2" />
+                          <li key={item} className="grid grid-cols-[18px_1fr] gap-3 text-[15px] leading-[1.7] text-char sm:text-[17px]">
+                            <span className="mt-[10px] sm:mt-[11px] h-1.5 w-1.5 rounded-full bg-lime-2" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -133,8 +159,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   }
                   if (block.t === "quote") {
                     return (
-                      <blockquote key={index} className="border-l-4 border-lime-2 py-1 pl-6">
-                        <p className="font-display text-[22px] font-semibold leading-[1.45] tracking-[-.3px] text-ink">{block.text}</p>
+                      <blockquote key={index} className="border-l-4 border-lime-2 py-1 pl-4 sm:pl-6">
+                        <p className="font-display text-[17px] font-semibold leading-[1.45] tracking-[-.3px] text-ink sm:text-[22px]">{block.text}</p>
                         {block.cite && <footer className="mt-3 text-[14px] text-muted">{block.cite}</footer>}
                       </blockquote>
                     );
@@ -150,12 +176,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                       </figure>
                     );
                   }
-                  return <p key={index} className="text-[17px] leading-[1.8] text-char">{block.text}</p>;
+                  return <p key={index} className="text-[15px] leading-[1.7] text-char sm:text-[17px] sm:leading-[1.8]">{block.text}</p>;
                 })}
               </div>
-              <div className="mt-12 border-t border-char/10 pt-8">
+              <div className="mt-9 flex flex-col gap-7 border-t border-char/10 pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
+                <ShareButton
+                  slug={article.slug}
+                  title={article.title}
+                  label="Share this article"
+                  className="inline-flex h-11 items-center gap-2.5 self-start rounded-full bg-lime px-5 font-display text-[14px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+                />
                 <Link href="/resources" className="group inline-flex items-center gap-2 font-display text-[14px] font-semibold text-olive">
-                  <Arrow className="rotate-180 transition-transform group-hover:-translate-x-1" /> Back to the resource library
+                  <Arrow className="rotate-180 transition-transform group-hover:-translate-x-1" /> Back to the blog
                 </Link>
               </div>
             </div>
@@ -172,7 +204,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <span className="font-display text-[11px] font-semibold uppercase tracking-[1.2px] text-lime">Keep reading</span>
                 <h2 className="mt-4 font-display text-[clamp(32px,4vw,46px)] font-extrabold tracking-[-1.4px] text-white">More on {article.category.toLowerCase()}.</h2>
               </div>
-              <Link href="/resources" className="group inline-flex items-center gap-2 font-display text-[14px] font-semibold text-white/75 hover:text-lime">View all resources <Arrow stroke="currentColor" className="transition-transform group-hover:translate-x-1" /></Link>
+              <Link href="/resources" className="group inline-flex items-center gap-2 font-display text-[14px] font-semibold text-white/75 hover:text-lime">View all articles <Arrow stroke="currentColor" className="transition-transform group-hover:translate-x-1" /></Link>
             </Reveal>
             <div className="grid gap-6 md:grid-cols-2">
               {related.map((item) => (

@@ -99,7 +99,7 @@ export default async function AboutPage() {
         {/* <div className="relative z-[2] border-t border-white/10 bg-black/10">
           <div className="mx-auto grid max-w-site divide-y divide-white/10 px-[30px] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
-              ["Since 2018", "Building from local experience"],
+              ["Since 2020", "Building from local experience"],
               ["Four disciplines", "Brand, print, web and systems"],
               ["One team", "Accountable for the whole result"],
             ].map(([value, label], index) => (
@@ -129,13 +129,13 @@ export default async function AboutPage() {
                     About us.
                   </h2>
                   <p className="mt-6 max-w-[410px] text-[15.5px] leading-relaxed text-muted">
-                    AfriConnect began in 2018, shaped by young Black founders
+                    AfriConnect began in 2020, shaped by young Black founders
                     from Vosloorus and a firsthand view of the market:
                     ambitious people and businesses were not short of
                     ideas—they needed dependable support to bring them to life.
                   </p>
                   <div className="mt-auto hidden flex-wrap gap-2 pt-9 sm:flex">
-                    {["Vosloorus born", "Since 2018"].map((item) => (
+                    {["Vosloorus born", "Since 2020"].map((item) => (
                       <span
                         key={item}
                         className="rounded-full border border-char/10 bg-paper-2 px-3.5 py-2 font-display text-[10.5px] font-semibold uppercase tracking-[.7px] text-char/65"

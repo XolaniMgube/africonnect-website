@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
+import EnquiryLink from "@/components/EnquiryLink";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/cms";
@@ -65,13 +66,12 @@ export default async function PortfolioPage() {
                 View the work
                 <Arrow stroke="#1A1C1F" className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link
-                href="/contact#project-brief"
+              <EnquiryLink
                 className="group inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/15 bg-white/[.04] px-5 py-3.5 font-display text-[15px] font-semibold text-white sm:border-0 sm:bg-transparent sm:px-2 sm:py-3"
               >
                 Start a project
                 <Arrow stroke="#fff" className="transition-transform group-hover:translate-x-1" />
-              </Link>
+              </EnquiryLink>
             </div>
           </Reveal>
 

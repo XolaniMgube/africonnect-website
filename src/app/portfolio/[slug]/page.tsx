@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
+import EnquiryLink from "@/components/EnquiryLink";
 import Reveal from "@/components/Reveal";
 import { getProjects } from "@/lib/cms";
 import { SERVICE_GROUPS, deliverablesOf } from "@/lib/content";
@@ -115,14 +116,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Link href="/portfolio" className="group inline-flex items-center gap-2 font-display text-[14px] font-semibold text-char transition-colors hover:text-olive">
               <Arrow className="rotate-180 transition-transform group-hover:-translate-x-1" /> All projects
             </Link>
-            <Link href="/contact#project-brief" className="group inline-flex items-center gap-2 font-display text-[14px] font-semibold text-olive">
+            <EnquiryLink service={project.service} className="group inline-flex items-center gap-2 font-display text-[14px] font-semibold text-olive">
               Start a similar project <Arrow className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            </EnquiryLink>
           </Reveal>
         </div>
       </section>
 
-      <CTA title="Have something like this in mind?" text="Tell us what you need and we'll take it from there." buttonLabel="Start your project" />
+      <CTA service={project.service} title="Have something like this in mind?" text="Tell us what you need and we'll take it from there." buttonLabel="Start your project" />
     </main>
   );
 }

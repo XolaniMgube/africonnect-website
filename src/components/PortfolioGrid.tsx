@@ -109,7 +109,7 @@ export default function PortfolioGrid({ projects: all }: { projects: Project[] }
           ref={filterRowRef}
           role="group"
           aria-label="Filter projects by service"
-          className="relative -mx-[30px] flex gap-2.5 overflow-x-auto px-[30px] -mb-6 -mt-2 pb-6 pt-2 after:w-5 after:shrink-0 after:content-[''] lg:after:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-wrap lg:overflow-visible lg:my-0 lg:px-0 lg:py-0"
+          className="relative -mx-[30px] flex gap-2.5 overflow-x-auto overflow-y-hidden px-[30px] -mb-6 -mt-2 pb-6 pt-2 after:w-5 after:shrink-0 after:content-[''] lg:after:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-wrap lg:overflow-visible lg:my-0 lg:px-0 lg:py-0"
         >
           {options.map((option) => {
             const isActive = active === option.id;

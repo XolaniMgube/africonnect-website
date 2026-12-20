@@ -1,17 +1,19 @@
-import Link from "next/link";
+import type { ServiceId } from "@/lib/content";
 import Reveal from "./Reveal";
 import Arrow from "./Arrow";
+import EnquiryLink from "./EnquiryLink";
 
 export default function CTA({
   title = "Let's connect the dots.",
   text = "Tell us what you need. We'll come back with a plan and a price — no jargon, no pressure.",
   buttonLabel = "Get a free quote",
-  href = "/contact#project-brief",
+  service,
 }: {
   title?: string;
   text?: string;
   buttonLabel?: string;
-  href?: string;
+  /** Chosen in the enquiry pop-up when it opens from here. */
+  service?: ServiceId;
 }) {
   return (
     <section className="border-t border-char/5 bg-paper py-16 md:py-[104px]">
@@ -35,8 +37,8 @@ export default function CTA({
                 </p>
               </div>
 
-              <Link
-                href={href}
+              <EnquiryLink
+                service={service}
                 className="group inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-lg bg-char px-6 py-3.5 font-display text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_12px_26px_rgba(52,55,59,.20)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-char sm:w-fit"
               >
                 {buttonLabel}
@@ -44,7 +46,7 @@ export default function CTA({
                   stroke="#fff"
                   className="transition-transform group-hover:translate-x-1"
                 />
-              </Link>
+              </EnquiryLink>
             </div>
           </div>
         </Reveal>

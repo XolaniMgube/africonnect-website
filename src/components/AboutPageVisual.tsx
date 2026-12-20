@@ -45,7 +45,7 @@ export default function AboutPageVisual({
       </div>
       <div className="absolute -right-3 -top-4 hidden rounded-xl border border-white/15 bg-char px-4 py-3 shadow-xl sm:block">
         <p className="font-display text-[10px] font-semibold uppercase tracking-[1px] text-white/35">Established</p>
-        <p className="mt-1 font-display text-[13px] font-bold text-white">2018</p>
+        <p className="mt-1 font-display text-[13px] font-bold text-white">2020</p>
       </div>
     </div>
   );
