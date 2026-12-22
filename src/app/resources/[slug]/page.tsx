@@ -6,7 +6,7 @@ import Arrow from "@/components/Arrow";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import ShareButton from "@/components/ShareButton";
-import { getArticles } from "@/lib/cms";
+import { articleNumber as numberOf, byDate, getArticles } from "@/lib/cms";
 import { SITE_URL } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 
@@ -41,10 +41,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const articles = await getArticles();
+  const articles = byDate(await getArticles());
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
-  const articleNumber = articles.findIndex((item) => item.slug === slug) + 1;
+  const articleNumber = numberOf(articles, slug);
 
   const related = articles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 2);
 

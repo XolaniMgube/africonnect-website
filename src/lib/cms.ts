@@ -222,3 +222,17 @@ export async function getArticles(): Promise<Article[]> {
   );
   return rows.map(toArticle);
 }
+
+/**
+ * Articles newest first, for listing on the website. Connect Admin order
+ * still picks the featured article; it does not affect this list.
+ * Articles published on the same day keep their Connect Admin order.
+ */
+export function byDate(articles: Article[]): Article[] {
+  return [...articles].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+/** An article's number by publish date: the first one published is 1. */
+export function articleNumber(newestFirst: Article[], slug: string): number {
+  return newestFirst.length - newestFirst.findIndex((a) => a.slug === slug);
+}

@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/lib/content";
+import { articleNumber } from "@/lib/cms";
 import { fmtDate } from "@/lib/format";
 import ShareButton from "./ShareButton";
 
+/** `articles` must be newest first (see byDate). */
 export default function ResourceList({ articles }: { articles: Article[] }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {articles.map((a, index) => (
+      {articles.map((a) => (
         <div
           key={a.slug}
           className="group relative overflow-hidden rounded-[20px] border border-char/10 bg-white shadow-[0_10px_28px_rgba(52,55,59,.055)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(52,55,59,.11)]"
@@ -42,7 +44,7 @@ export default function ResourceList({ articles }: { articles: Article[] }) {
             </div>
             <div className="flex flex-1 flex-col p-7">
               <span className="mb-5 font-display text-[10px] font-bold text-lime-2">
-                {String(index + 1).padStart(2, "0")}
+                {String(articleNumber(articles, a.slug)).padStart(2, "0")}
               </span>
               <div className="mb-3 flex items-center gap-2 text-[13px] text-muted">
                 <span>{fmtDate(a.date)}</span>

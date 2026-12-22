@@ -8,7 +8,7 @@ import ResourceList from "@/components/ResourceList";
 import Reveal from "@/components/Reveal";
 import ShareButton from "@/components/ShareButton";
 import { fmtDate } from "@/lib/format";
-import { getArticles } from "@/lib/cms";
+import { byDate, getArticles } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Blog — AfriConnect",
@@ -20,6 +20,8 @@ export default async function ResourcesPage() {
   const articles = await getArticles();
   // The first article in Connect Admin order is featured; it also stays in the list below.
   const featured = articles[0];
+  // The list below is newest first, numbered by publish date.
+  const newestFirst = byDate(articles);
 
   return (
     <main>
@@ -127,7 +129,7 @@ export default async function ResourcesPage() {
             All articles
           </h2>
           {articles.length > 0 ? (
-            <ResourceList articles={articles} />
+            <ResourceList articles={newestFirst} />
           ) : (
             <p className="text-[16px] text-muted">Articles are on the way.</p>
           )}

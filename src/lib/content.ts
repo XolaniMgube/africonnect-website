@@ -298,9 +298,9 @@ export const SOCIAL_LINKS = [
 /* -------------------------------------------------------------------------- */
 
 export const ABOUT = {
-  image: "/new-about-image.png" as string | null,
+  image: "/about-office.png" as string | null,
   imageAlt:
-    "Two AfriConnect team members working together in the Vosloorus office",
+    "The AfriConnect front desk in the Vosloorus office, with a heat press, printer and branded product shelf",
   // short narrative shown in the "who we are" block
   story: [
     "AfriConnect was founded in 2020 in Vosloorus to solve a problem too many small businesses face: being passed from one supplier to the next — one for the logo, another for the website, a third for printing, and someone else for IT. No single partner was accountable for the whole picture.",
